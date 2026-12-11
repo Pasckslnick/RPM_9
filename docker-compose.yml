@@ -1,0 +1,90 @@
+x-common-service-environment: &common-service-environment
+  CONFIG_SERVER_URL: http://config-server:8888
+  EUREKA_URL: http://eureka-server:8761/eureka/
+
+x-database-service-environment: &database-service-environment
+  <<: *common-service-environment
+  DB_URL: ${DB_URL:?Set DB_URL in .env}
+  DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env}
+  DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  config-server:
+    build: ./config-server
+    ports:
+      - "8888:8888"
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./api-gateway
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *common-service-environment
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+
+  user-service:
+    build: ./user-service
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *database-service-environment
+    ports:
+      - "8084:8084"
+    restart: unless-stopped
+
+  car-service:
+    build: ./car-service
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *database-service-environment
+    ports:
+      - "8083:8083"
+    restart: unless-stopped
+
+  dealer-service:
+    build: ./dealer-service
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *database-service-environment
+    ports:
+      - "8085:8085"
+    restart: unless-stopped
+
+  news-service:
+    build: ./news-service
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *database-service-environment
+    ports:
+      - "8088:8088"
+    restart: unless-stopped
+
+  test-drives-service:
+    build: ./test-drives-service
+    depends_on:
+      - config-server
+      - eureka-server
+    environment: *database-service-environment
+    ports:
+      - "8087:8087"
+    restart: unless-stopped
+
+  client-service:
+    build: ./client-service
+    depends_on:
+      - api-gateway
+    ports:
+      - "5500:80"
+    restart: unless-stopped

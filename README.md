@@ -298,6 +298,25 @@ cd "C:\Users\Артём\Desktop\MPT\3 КУРС\RPM_Chibuk\practos_9\api-gateway"
 
 После запуска проверьте Eureka и затем запустите клиент из раздела выше.
 
+## Запуск через Docker Compose
+
+PostgreSQL запускается в Render, поэтому в Compose отдельного контейнера БД нет.
+Скопируйте `.env.example` в `.env` и укажите JDBC URL, имя пользователя и
+пароль Render PostgreSQL. Файл `.env` исключён из Git.
+
+```powershell
+Copy-Item .env.example .env
+# Заполните значения DB_URL, DB_USERNAME и DB_PASSWORD в .env
+docker compose up --build -d
+```
+
+Клиент будет доступен по адресу `http://localhost:5500`, API Gateway —
+`http://localhost:8082`. Остановка:
+
+```powershell
+docker compose down
+```
+
 ## Проверка
 
 Сборка и тесты News Service:
