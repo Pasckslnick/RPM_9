@@ -1,7 +1,7 @@
 //'positions_jwt'
 
 const TOKEN_KEY = 'positions_jwt';
-const API_BASE_URL = 'http://localhost:8082';
+const API_BASE_URL = 'https://rpm9-gateway.onrender.com';
 const USER_SERVICE = '/user-service';
 const CAR_SERVICE = '/car-service';
 const TEST_DRIVES_SERVICE = '/test-drive-service';
